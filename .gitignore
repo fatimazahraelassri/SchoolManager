@@ -1,0 +1,6 @@
+# Fichiers générés ou propres à chaque poste
+.vs/
+bin/
+obj/
+*.user
+*.suo
