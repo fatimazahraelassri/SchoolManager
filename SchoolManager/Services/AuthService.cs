@@ -17,6 +17,13 @@ public class AuthService(IUtilisateurRepository utilisateurs, IPasswordHasher ha
 
     public void Deconnecter() => UtilisateurConnecte = null;
 
+    public Task DemanderMotDePasseAsync(string login)
+    {
+        login = login.Trim();
+        if (login == "") throw new MetierException("Entrez votre login.");
+        return utilisateurs.DemanderMotDePasseAsync(login);
+    }
+
     public void ExigerRole(params Role[] roles)
     {
         if (UtilisateurConnecte is null || !roles.Contains(UtilisateurConnecte.Role))

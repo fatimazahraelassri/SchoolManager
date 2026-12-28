@@ -20,6 +20,7 @@ namespace SchoolManager
             {
                 if (e.PropertyName == nameof(vm.VueCourante)) AfficherEcran();
                 if (e.PropertyName == nameof(vm.EstConnecte)) AfficherMenu();
+                if (e.PropertyName == nameof(vm.PageCourante)) MarquerPage();
             };
             AfficherMenu();
             AfficherEcran();
@@ -72,16 +73,22 @@ namespace SchoolManager
         private void AfficherMenu()
         {
             panneauMenu.Visible = _vm!.EstConnecte;
+
+            // La page de connexion occupe toute la fenêtre et affiche elle-même ses messages.
+            etiquetteMessage.Visible = _vm.EstConnecte;
+            var marge = _vm.EstConnecte ? LogicalToDeviceUnits(20) : 0;
+            panneauContenu.Padding = new Padding(marge, marge * 3 / 4, marge, 0);
             etiquetteUtilisateur.Text = _vm.NomUtilisateur;
 
             foreach (var bouton in listeMenu.Controls.Cast<Control>().ToList()) bouton.Dispose();
             foreach (var page in _vm.Menu)
             {
-                var bouton = new Button
+                var bouton = new BoutonArrondi
                 {
                     Text = page.Titre,
-                    Size = new Size(listeMenu.Width, boutonDeconnecter.Height),
-                    Margin = Padding.Empty,
+                    Icone = Theme.Icone(page.Titre),
+                    Size = new Size(listeMenu.ClientSize.Width, boutonDeconnecter.Height),
+                    Margin = new Padding(0, 0, 0, LogicalToDeviceUnits(4)),
                     Padding = boutonDeconnecter.Padding,
                     FlatStyle = FlatStyle.Flat,
                     ForeColor = Color.White,
@@ -92,6 +99,14 @@ namespace SchoolManager
                 bouton.FlatAppearance.BorderSize = 0;
                 listeMenu.Controls.Add(bouton);
             }
+            MarquerPage();
+        }
+
+        /// <summary>Met en évidence la page ouverte dans le menu.</summary>
+        private void MarquerPage()
+        {
+            foreach (var bouton in listeMenu.Controls.OfType<BoutonArrondi>())
+                bouton.Actif = bouton.CommandParameter == _vm!.PageCourante;
         }
     }
 }

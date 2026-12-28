@@ -34,14 +34,14 @@ namespace SchoolManager.Presentation
             grilleClassesJustifiees = new DataGridViewTextBoxColumn();
             grilleClassesNonJustifiees = new DataGridViewTextBoxColumn();
             grilleClassesHeures = new DataGridViewTextBoxColumn();
-            grilleClasses = new DataGridView();
+            grilleClasses = new Grille();
             sousTitreEtudiant = new Label();
             grilleEtudiantsLibelle = new DataGridViewTextBoxColumn();
             grilleEtudiantsTotal = new DataGridViewTextBoxColumn();
             grilleEtudiantsJustifiees = new DataGridViewTextBoxColumn();
             grilleEtudiantsNonJustifiees = new DataGridViewTextBoxColumn();
             grilleEtudiantsHeures = new DataGridViewTextBoxColumn();
-            grilleEtudiants = new DataGridView();
+            grilleEtudiants = new Grille();
             tableau = new TableLayoutPanel();
             titre = new Label();
             ((System.ComponentModel.ISupportInitialize)grilleClasses).BeginInit();
@@ -60,7 +60,7 @@ namespace SchoolManager.Presentation
             // 
             sousTitreClasse.AutoSize = true;
             sousTitreClasse.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            sousTitreClasse.ForeColor = Color.FromArgb(31, 58, 95);
+            sousTitreClasse.ForeColor = Color.FromArgb(19, 78, 74);
             sousTitreClasse.Location = new Point(0, 0);
             sousTitreClasse.Name = "sousTitreClasse";
             sousTitreClasse.Text = "Par classe";
@@ -107,31 +107,38 @@ namespace SchoolManager.Presentation
             grilleClasses.AllowUserToResizeRows = false;
             grilleClasses.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grilleClasses.BackgroundColor = Color.White;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(232, 238, 246);
+            grilleClasses.BorderStyle = BorderStyle.None;
+            grilleClasses.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grilleClasses.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(226, 242, 239);
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(232, 238, 246);
+            dataGridViewCellStyle1.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(226, 242, 239);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(19, 78, 74);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(19, 78, 74);
             grilleClasses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            grilleClasses.ColumnHeadersHeight = 34;
+            grilleClasses.ColumnHeadersHeight = 38;
             grilleClasses.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             grilleClasses.Columns.AddRange(new DataGridViewColumn[] { grilleClassesLibelle, grilleClassesTotal, grilleClassesJustifiees, grilleClassesNonJustifiees, grilleClassesHeures });
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(207, 224, 245);
+            dataGridViewCellStyle2.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(204, 235, 229);
             dataGridViewCellStyle2.SelectionForeColor = Color.Black;
             grilleClasses.DefaultCellStyle = dataGridViewCellStyle2;
             grilleClasses.Dock = DockStyle.Fill;
             grilleClasses.EnableHeadersVisualStyles = false;
-            grilleClasses.GridColor = Color.FromArgb(229, 233, 240);
+            grilleClasses.GridColor = Color.FromArgb(226, 236, 234);
             grilleClasses.MultiSelect = false;
             grilleClasses.Name = "grilleClasses";
             grilleClasses.ReadOnly = true;
             grilleClasses.RowHeadersVisible = false;
-            grilleClasses.RowTemplate.Height = 30;
+            grilleClasses.RowTemplate.Height = 34;
             grilleClasses.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             // 
             // sousTitreEtudiant
             // 
             sousTitreEtudiant.AutoSize = true;
             sousTitreEtudiant.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            sousTitreEtudiant.ForeColor = Color.FromArgb(31, 58, 95);
+            sousTitreEtudiant.ForeColor = Color.FromArgb(19, 78, 74);
             sousTitreEtudiant.Location = new Point(0, 0);
             sousTitreEtudiant.Name = "sousTitreEtudiant";
             sousTitreEtudiant.Text = "Par étudiant";
@@ -178,24 +185,31 @@ namespace SchoolManager.Presentation
             grilleEtudiants.AllowUserToResizeRows = false;
             grilleEtudiants.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grilleEtudiants.BackgroundColor = Color.White;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(232, 238, 246);
+            grilleEtudiants.BorderStyle = BorderStyle.None;
+            grilleEtudiants.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grilleEtudiants.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(226, 242, 239);
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(232, 238, 246);
+            dataGridViewCellStyle3.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(226, 242, 239);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(19, 78, 74);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(19, 78, 74);
             grilleEtudiants.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            grilleEtudiants.ColumnHeadersHeight = 34;
+            grilleEtudiants.ColumnHeadersHeight = 38;
             grilleEtudiants.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             grilleEtudiants.Columns.AddRange(new DataGridViewColumn[] { grilleEtudiantsLibelle, grilleEtudiantsTotal, grilleEtudiantsJustifiees, grilleEtudiantsNonJustifiees, grilleEtudiantsHeures });
-            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(207, 224, 245);
+            dataGridViewCellStyle4.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(204, 235, 229);
             dataGridViewCellStyle4.SelectionForeColor = Color.Black;
             grilleEtudiants.DefaultCellStyle = dataGridViewCellStyle4;
             grilleEtudiants.Dock = DockStyle.Fill;
             grilleEtudiants.EnableHeadersVisualStyles = false;
-            grilleEtudiants.GridColor = Color.FromArgb(229, 233, 240);
+            grilleEtudiants.GridColor = Color.FromArgb(226, 236, 234);
             grilleEtudiants.MultiSelect = false;
             grilleEtudiants.Name = "grilleEtudiants";
             grilleEtudiants.ReadOnly = true;
             grilleEtudiants.RowHeadersVisible = false;
-            grilleEtudiants.RowTemplate.Height = 30;
+            grilleEtudiants.RowTemplate.Height = 34;
             grilleEtudiants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             // 
             // tableau
@@ -220,7 +234,7 @@ namespace SchoolManager.Presentation
             // 
             titre.Size = new Size(900, 44);
             titre.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            titre.ForeColor = Color.FromArgb(31, 58, 95);
+            titre.ForeColor = Color.FromArgb(19, 78, 74);
             titre.Dock = DockStyle.Top;
             titre.Name = "titre";
             titre.Text = "Statistiques des absences";

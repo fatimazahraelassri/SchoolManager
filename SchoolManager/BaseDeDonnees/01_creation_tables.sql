@@ -27,6 +27,14 @@ CREATE TABLE utilisateur (
     CONSTRAINT fk_utilisateur_enseignant FOREIGN KEY (id_enseignant) REFERENCES enseignant (id_enseignant)
 ) ENGINE = InnoDB;
 
+-- Demandes « Mot de passe oublié ? » en attente (une seule par compte)
+CREATE TABLE demande_mot_de_passe (
+    id_utilisateur INT PRIMARY KEY,
+    date_demande   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_demande_utilisateur FOREIGN KEY (id_utilisateur)
+        REFERENCES utilisateur (id_utilisateur) ON DELETE CASCADE
+) ENGINE = InnoDB;
+
 CREATE TABLE etudiant (
     id_etudiant    INT AUTO_INCREMENT PRIMARY KEY,
     matricule      VARCHAR(20)  NOT NULL UNIQUE,

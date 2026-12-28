@@ -65,6 +65,8 @@ public abstract class RepositoryBase(IDbConnectionFactory fabrique)
             "Connexion à MySQL impossible : vérifiez que WAMP est démarré et le port dans appsettings.json.",
         MySqlErrorCode.AccessDenied => "MySQL refuse l'accès : vérifiez l'utilisateur et le mot de passe dans appsettings.json.",
         MySqlErrorCode.UnknownDatabase => "La base schoolmanager n'existe pas : importez les scripts SQL.",
+        MySqlErrorCode.NoSuchTable =>
+            "Une table manque dans la base : importez 04_mot_de_passe_oublie.sql dans phpMyAdmin.",
         _ => "Erreur de base de données : " + ex.Message
     };
 }

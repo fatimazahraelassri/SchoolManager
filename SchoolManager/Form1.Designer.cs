@@ -26,8 +26,8 @@
             etiquetteApplication = new Label();
             listeMenu = new FlowLayoutPanel();
             etiquetteUtilisateur = new Label();
-            boutonDeconnecter = new Button();
-            panneauMenu = new Panel();
+            boutonDeconnecter = new Presentation.BoutonArrondi();
+            panneauMenu = new Presentation.PanneauMenu();
             etiquetteMessage = new Label();
             panneauContenu = new Panel();
             panneauMenu.SuspendLayout();
@@ -36,11 +36,11 @@
             // etiquetteApplication
             // 
             etiquetteApplication.Dock = DockStyle.Top;
-            etiquetteApplication.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            etiquetteApplication.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             etiquetteApplication.ForeColor = Color.White;
             etiquetteApplication.Name = "etiquetteApplication";
-            etiquetteApplication.Padding = new Padding(12, 0, 0, 0);
-            etiquetteApplication.Size = new Size(190, 64);
+            etiquetteApplication.Padding = new Padding(6, 0, 0, 0);
+            etiquetteApplication.Size = new Size(256, 64);
             etiquetteApplication.Text = "SchoolManager";
             etiquetteApplication.TextAlign = ContentAlignment.MiddleLeft;
             // 
@@ -54,10 +54,10 @@
             // etiquetteUtilisateur
             // 
             etiquetteUtilisateur.Dock = DockStyle.Bottom;
-            etiquetteUtilisateur.ForeColor = Color.LightSteelBlue;
+            etiquetteUtilisateur.ForeColor = Color.FromArgb(178, 214, 208);
             etiquetteUtilisateur.Name = "etiquetteUtilisateur";
-            etiquetteUtilisateur.Padding = new Padding(14, 0, 0, 0);
-            etiquetteUtilisateur.Size = new Size(190, 30);
+            etiquetteUtilisateur.Padding = new Padding(8, 0, 0, 0);
+            etiquetteUtilisateur.Size = new Size(256, 30);
             etiquetteUtilisateur.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // boutonDeconnecter
@@ -66,22 +66,25 @@
             boutonDeconnecter.FlatAppearance.BorderSize = 0;
             boutonDeconnecter.FlatStyle = FlatStyle.Flat;
             boutonDeconnecter.ForeColor = Color.White;
+            boutonDeconnecter.Icone = "\uE7E8";
             boutonDeconnecter.Name = "boutonDeconnecter";
             boutonDeconnecter.Padding = new Padding(10, 0, 0, 0);
-            boutonDeconnecter.Size = new Size(190, 38);
+            boutonDeconnecter.Size = new Size(256, 42);
             boutonDeconnecter.Text = "Se déconnecter";
             boutonDeconnecter.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panneauMenu
             // 
-            panneauMenu.BackColor = Color.FromArgb(31, 58, 95);
+            panneauMenu.BackColor = Color.FromArgb(15, 61, 62);
             panneauMenu.Controls.Add(listeMenu);
             panneauMenu.Controls.Add(etiquetteApplication);
             panneauMenu.Controls.Add(etiquetteUtilisateur);
             panneauMenu.Controls.Add(boutonDeconnecter);
             panneauMenu.Dock = DockStyle.Left;
             panneauMenu.Name = "panneauMenu";
-            panneauMenu.Size = new Size(190, 720);
+            panneauMenu.Font = new Font("Segoe UI", 10F);
+            panneauMenu.Padding = new Padding(12, 0, 16, 8);
+            panneauMenu.Size = new Size(256, 720);
             // 
             // etiquetteMessage
             // 
@@ -103,12 +106,12 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 246, 249);
-            ClientSize = new Size(1184, 720);
+            BackColor = Color.FromArgb(241, 247, 246);
+            ClientSize = new Size(1260, 760);
             Controls.Add(panneauContenu);
             Controls.Add(etiquetteMessage);
             Controls.Add(panneauMenu);
-            MinimumSize = new Size(1000, 640);
+            MinimumSize = new Size(1276, 680);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "SchoolManager";
@@ -122,8 +125,8 @@
         private Label etiquetteApplication;
         private FlowLayoutPanel listeMenu;
         private Label etiquetteUtilisateur;
-        private Button boutonDeconnecter;
-        private Panel panneauMenu;
+        private Presentation.BoutonArrondi boutonDeconnecter;
+        private Presentation.PanneauMenu panneauMenu;
         private Label etiquetteMessage;
         private Panel panneauContenu;
     }

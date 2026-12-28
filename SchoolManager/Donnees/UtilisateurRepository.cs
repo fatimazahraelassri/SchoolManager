@@ -22,6 +22,23 @@ public class UtilisateurRepository(IDbConnectionFactory fabrique) : RepositoryBa
     public Task DesactiverAsync(int id) =>
         ExecuterAsync("UPDATE utilisateur SET actif = 0 WHERE id_utilisateur = @id", ("@id", id));
 
+    public Task DemanderMotDePasseAsync(string login) => ExecuterAsync("""
+        INSERT INTO demande_mot_de_passe (id_utilisateur)
+        SELECT id_utilisateur FROM utilisateur WHERE login = @login AND actif = 1
+        ON DUPLICATE KEY UPDATE date_demande = CURRENT_TIMESTAMP
+        """, ("@login", login));
+
+    public Task<List<int>> ListerDemandesAsync() =>
+        LireAsync("SELECT id_utilisateur FROM demande_mot_de_passe", r => r.GetInt32("id_utilisateur"));
+
+    // Les deux modifications réussissent ensemble ou pas du tout.
+    public Task ChangerMotDePasseAsync(int id, string hash) => ExecuterAsync("""
+        START TRANSACTION;
+        UPDATE utilisateur SET mot_de_passe_hash = @hash WHERE id_utilisateur = @id;
+        DELETE FROM demande_mot_de_passe WHERE id_utilisateur = @id;
+        COMMIT;
+        """, ("@hash", hash), ("@id", id));
+
     private static Utilisateur Convertir(DbDataReader r) => new()
     {
         Id = r.GetInt32("id_utilisateur"),

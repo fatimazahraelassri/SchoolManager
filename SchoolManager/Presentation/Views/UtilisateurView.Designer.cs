@@ -28,8 +28,9 @@
             grilleLogin = new DataGridViewTextBoxColumn();
             grilleRole = new DataGridViewTextBoxColumn();
             grilleActif = new DataGridViewCheckBoxColumn();
-            grille = new DataGridView();
-            boutonDesactiver = new Button();
+            grilleDemande = new DataGridViewTextBoxColumn();
+            grille = new Grille();
+            boutonDesactiver = new BoutonArrondi();
             panneauBas = new Panel();
             sousTitre6 = new Label();
             etiquetteChampLogin = new Label();
@@ -40,8 +41,13 @@
             choixRole = new ComboBox();
             etiquetteChoixEnseignant = new Label();
             choixEnseignant = new ComboBox();
-            boutonCreer = new Button();
-            panneauDroite = new Panel();
+            boutonCreer = new BoutonArrondi();
+            sousTitreMotDePasse = new Label();
+            etiquetteNouveau = new Label();
+            champNouveau = new TextBox();
+            boutonChanger = new BoutonArrondi();
+            panneauDroite = new Carte();
+            separateur = new Panel();
             titre = new Label();
             ((System.ComponentModel.ISupportInitialize)grille).BeginInit();
             panneauBas.SuspendLayout();
@@ -69,6 +75,13 @@
             grilleActif.HeaderText = "Actif";
             grilleActif.Name = "grilleActif";
             // 
+            // grilleDemande
+            // 
+            grilleDemande.DataPropertyName = "Demande";
+            grilleDemande.FillWeight = 110F;
+            grilleDemande.HeaderText = "Demande";
+            grilleDemande.Name = "grilleDemande";
+            // 
             // grille
             // 
             grille.AllowUserToAddRows = false;
@@ -76,24 +89,31 @@
             grille.AllowUserToResizeRows = false;
             grille.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grille.BackgroundColor = Color.White;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(232, 238, 246);
+            grille.BorderStyle = BorderStyle.None;
+            grille.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grille.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(226, 242, 239);
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(232, 238, 246);
+            dataGridViewCellStyle1.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(226, 242, 239);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(19, 78, 74);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(19, 78, 74);
             grille.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            grille.ColumnHeadersHeight = 34;
+            grille.ColumnHeadersHeight = 38;
             grille.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            grille.Columns.AddRange(new DataGridViewColumn[] { grilleLogin, grilleRole, grilleActif });
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(207, 224, 245);
+            grille.Columns.AddRange(new DataGridViewColumn[] { grilleLogin, grilleRole, grilleActif, grilleDemande });
+            dataGridViewCellStyle2.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(204, 235, 229);
             dataGridViewCellStyle2.SelectionForeColor = Color.Black;
             grille.DefaultCellStyle = dataGridViewCellStyle2;
             grille.Dock = DockStyle.Fill;
             grille.EnableHeadersVisualStyles = false;
-            grille.GridColor = Color.FromArgb(229, 233, 240);
+            grille.GridColor = Color.FromArgb(226, 236, 234);
             grille.MultiSelect = false;
             grille.Name = "grille";
             grille.ReadOnly = true;
             grille.RowHeadersVisible = false;
-            grille.RowTemplate.Height = 30;
+            grille.RowTemplate.Height = 34;
             grille.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             // 
             // boutonDesactiver
@@ -102,9 +122,9 @@
             boutonDesactiver.FlatAppearance.BorderSize = 0;
             boutonDesactiver.FlatStyle = FlatStyle.Flat;
             boutonDesactiver.ForeColor = Color.White;
-            boutonDesactiver.Location = new Point(16, 6);
+            boutonDesactiver.Location = new Point(0, 8);
             boutonDesactiver.Name = "boutonDesactiver";
-            boutonDesactiver.Size = new Size(150, 32);
+            boutonDesactiver.Size = new Size(170, 36);
             boutonDesactiver.Text = "Désactiver le compte";
             boutonDesactiver.UseVisualStyleBackColor = false;
             // 
@@ -119,81 +139,126 @@
             // 
             sousTitre6.AutoSize = true;
             sousTitre6.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            sousTitre6.ForeColor = Color.FromArgb(31, 58, 95);
-            sousTitre6.Location = new Point(16, 12);
+            sousTitre6.ForeColor = Color.FromArgb(19, 78, 74);
+            sousTitre6.Location = new Point(17, 16);
             sousTitre6.Name = "sousTitre6";
             sousTitre6.Text = "Nouveau compte";
             // 
             // etiquetteChampLogin
             // 
             etiquetteChampLogin.AutoSize = true;
-            etiquetteChampLogin.Location = new Point(16, 42);
+            etiquetteChampLogin.Location = new Point(18, 44);
             etiquetteChampLogin.Name = "etiquetteChampLogin";
             etiquetteChampLogin.Text = "Login";
             // 
             // champLogin
             // 
-            champLogin.Location = new Point(16, 61);
+            champLogin.BorderStyle = BorderStyle.None;
+            champLogin.Font = new Font("Segoe UI", 10.5F);
+            champLogin.Location = new Point(33, 69);
             champLogin.Name = "champLogin";
-            champLogin.Size = new Size(280, 25);
+            champLogin.Size = new Size(322, 19);
             // 
             // etiquetteChampMotDePasse
             // 
             etiquetteChampMotDePasse.AutoSize = true;
-            etiquetteChampMotDePasse.Location = new Point(16, 94);
+            etiquetteChampMotDePasse.Location = new Point(18, 100);
             etiquetteChampMotDePasse.Name = "etiquetteChampMotDePasse";
             etiquetteChampMotDePasse.Text = "Mot de passe (8 caractères minimum)";
             // 
             // champMotDePasse
             // 
             champMotDePasse.UseSystemPasswordChar = true;
-            champMotDePasse.Location = new Point(16, 113);
+            champMotDePasse.BorderStyle = BorderStyle.None;
+            champMotDePasse.Font = new Font("Segoe UI", 10.5F);
+            champMotDePasse.Location = new Point(33, 125);
             champMotDePasse.Name = "champMotDePasse";
-            champMotDePasse.Size = new Size(280, 25);
+            champMotDePasse.Size = new Size(322, 19);
             // 
             // etiquetteChoixRole
             // 
             etiquetteChoixRole.AutoSize = true;
-            etiquetteChoixRole.Location = new Point(16, 146);
+            etiquetteChoixRole.Location = new Point(18, 156);
             etiquetteChoixRole.Name = "etiquetteChoixRole";
             etiquetteChoixRole.Text = "Rôle";
             // 
             // choixRole
             // 
             choixRole.DropDownStyle = ComboBoxStyle.DropDownList;
-            choixRole.Location = new Point(16, 165);
+            choixRole.Font = new Font("Segoe UI", 10.5F);
+            choixRole.Location = new Point(29, 177);
             choixRole.Name = "choixRole";
-            choixRole.Size = new Size(280, 25);
+            choixRole.Size = new Size(332, 26);
             // 
             // etiquetteChoixEnseignant
             // 
             etiquetteChoixEnseignant.AutoSize = true;
-            etiquetteChoixEnseignant.Location = new Point(16, 198);
+            etiquetteChoixEnseignant.Location = new Point(18, 212);
             etiquetteChoixEnseignant.Name = "etiquetteChoixEnseignant";
             etiquetteChoixEnseignant.Text = "Enseignant lié (rôle Enseignant)";
             // 
             // choixEnseignant
             // 
             choixEnseignant.DropDownStyle = ComboBoxStyle.DropDownList;
-            choixEnseignant.Location = new Point(16, 217);
+            choixEnseignant.Font = new Font("Segoe UI", 10.5F);
+            choixEnseignant.Location = new Point(29, 233);
             choixEnseignant.Name = "choixEnseignant";
-            choixEnseignant.Size = new Size(280, 25);
+            choixEnseignant.Size = new Size(332, 26);
             // 
             // boutonCreer
             // 
-            boutonCreer.BackColor = Color.SteelBlue;
+            boutonCreer.BackColor = Color.FromArgb(15, 118, 110);
             boutonCreer.FlatAppearance.BorderSize = 0;
             boutonCreer.FlatStyle = FlatStyle.Flat;
             boutonCreer.ForeColor = Color.White;
-            boutonCreer.Location = new Point(16, 256);
+            boutonCreer.Location = new Point(20, 274);
             boutonCreer.Name = "boutonCreer";
-            boutonCreer.Size = new Size(120, 32);
+            boutonCreer.Size = new Size(147, 36);
             boutonCreer.Text = "Créer le compte";
             boutonCreer.UseVisualStyleBackColor = false;
+            // 
+            // sousTitreMotDePasse
+            // 
+            sousTitreMotDePasse.AutoSize = true;
+            sousTitreMotDePasse.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            sousTitreMotDePasse.ForeColor = Color.FromArgb(19, 78, 74);
+            sousTitreMotDePasse.Location = new Point(17, 328);
+            sousTitreMotDePasse.Name = "sousTitreMotDePasse";
+            sousTitreMotDePasse.Text = "Changer un mot de passe";
+            // 
+            // etiquetteNouveau
+            // 
+            etiquetteNouveau.AutoSize = true;
+            etiquetteNouveau.Location = new Point(18, 356);
+            etiquetteNouveau.Name = "etiquetteNouveau";
+            etiquetteNouveau.Text = "Nouveau mot de passe";
+            // 
+            // champNouveau
+            // 
+            champNouveau.UseSystemPasswordChar = true;
+            champNouveau.BorderStyle = BorderStyle.None;
+            champNouveau.Font = new Font("Segoe UI", 10.5F);
+            champNouveau.Location = new Point(33, 381);
+            champNouveau.Name = "champNouveau";
+            champNouveau.Size = new Size(322, 19);
+            // 
+            // boutonChanger
+            // 
+            boutonChanger.BackColor = Color.FromArgb(15, 118, 110);
+            boutonChanger.FlatAppearance.BorderSize = 0;
+            boutonChanger.FlatStyle = FlatStyle.Flat;
+            boutonChanger.Font = new Font("Segoe UI", 9F);
+            boutonChanger.ForeColor = Color.White;
+            boutonChanger.Location = new Point(20, 418);
+            boutonChanger.Name = "boutonChanger";
+            boutonChanger.Size = new Size(190, 36);
+            boutonChanger.Text = "Changer le mot de passe";
+            boutonChanger.UseVisualStyleBackColor = false;
             // 
             // panneauDroite
             // 
             panneauDroite.AutoScroll = true;
+            panneauDroite.AutoScrollMargin = new Size(0, 10);
             panneauDroite.BackColor = Color.White;
             panneauDroite.Controls.Add(sousTitre6);
             panneauDroite.Controls.Add(etiquetteChampLogin);
@@ -205,15 +270,25 @@
             panneauDroite.Controls.Add(etiquetteChoixEnseignant);
             panneauDroite.Controls.Add(choixEnseignant);
             panneauDroite.Controls.Add(boutonCreer);
+            panneauDroite.Controls.Add(sousTitreMotDePasse);
+            panneauDroite.Controls.Add(etiquetteNouveau);
+            panneauDroite.Controls.Add(champNouveau);
+            panneauDroite.Controls.Add(boutonChanger);
             panneauDroite.Dock = DockStyle.Right;
             panneauDroite.Name = "panneauDroite";
-            panneauDroite.Size = new Size(330, 560);
+            panneauDroite.Size = new Size(398, 560);
+            // 
+            // separateur
+            // 
+            separateur.Dock = DockStyle.Right;
+            separateur.Name = "separateur";
+            separateur.Size = new Size(16, 560);
             // 
             // titre
             // 
             titre.Size = new Size(900, 44);
             titre.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            titre.ForeColor = Color.FromArgb(31, 58, 95);
+            titre.ForeColor = Color.FromArgb(19, 78, 74);
             titre.Dock = DockStyle.Top;
             titre.Name = "titre";
             titre.Text = "Utilisateurs";
@@ -224,6 +299,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(grille);
             Controls.Add(panneauBas);
+            Controls.Add(separateur);
             Controls.Add(panneauDroite);
             Controls.Add(titre);
             Name = "UtilisateurView";
@@ -254,7 +330,13 @@
         private Label etiquetteChoixEnseignant;
         private ComboBox choixEnseignant;
         private Button boutonCreer;
-        private Panel panneauDroite;
+        private DataGridViewTextBoxColumn grilleDemande;
+        private Label sousTitreMotDePasse;
+        private Label etiquetteNouveau;
+        private TextBox champNouveau;
+        private BoutonArrondi boutonChanger;
+        private Carte panneauDroite;
+        private Panel separateur;
         private Label titre;
     }
 }

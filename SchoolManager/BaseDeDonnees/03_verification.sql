@@ -1,7 +1,7 @@
 -- SchoolManager : vérification de la base (à importer en dernier, ne modifie rien)
 USE schoolmanager;
 
--- 1. Nombre de tables : 12 attendues
+-- 1. Nombre de tables : 13 attendues
 SELECT COUNT(*) AS nombre_de_tables
 FROM information_schema.tables
 WHERE table_schema = 'schoolmanager';

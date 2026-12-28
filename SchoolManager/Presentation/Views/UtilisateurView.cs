@@ -16,6 +16,10 @@ public partial class UtilisateurView : UserControl
             () => vm.EnseignantLie, e => vm.EnseignantLie = e);
         choixEnseignant.Afficher("Enabled", vm, nameof(vm.EstEnseignant));
 
+        etiquetteNouveau.Afficher("Text", vm, nameof(vm.CompteChoisi));
+        champNouveau.Lier("Text", vm, nameof(vm.NouveauMotDePasse));
+
+        boutonChanger.Lier(vm.ChangerMotDePasseCommand);
         boutonCreer.Lier(vm.CreerCommand);
         boutonDesactiver.Lier(vm.DesactiverCommand);
     }

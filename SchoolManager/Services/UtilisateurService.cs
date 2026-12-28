@@ -16,7 +16,7 @@ public class UtilisateurService(
         auth.ExigerRole(Role.Administrateur);
         u.Login = u.Login.Trim();
         if (u.Login == "") throw new MetierException("Le login est obligatoire.");
-        if (motDePasse.Length < 8) throw new MetierException("Le mot de passe doit contenir au moins 8 caractères.");
+        VerifierLongueur(motDePasse);
         if (u.Role == Role.Enseignant && u.EnseignantId is null)
             throw new MetierException("Choisissez l'enseignant lié à ce compte.");
         if (u.Role != Role.Enseignant) u.EnseignantId = null;
@@ -32,5 +32,23 @@ public class UtilisateurService(
         if (id == auth.UtilisateurConnecte!.Id)
             throw new MetierException("Vous ne pouvez pas désactiver votre propre compte.");
         return utilisateurs.DesactiverAsync(id);
+    }
+
+    public Task<List<int>> ListerDemandesAsync()
+    {
+        auth.ExigerRole(Role.Administrateur);
+        return utilisateurs.ListerDemandesAsync();
+    }
+
+    public Task ChangerMotDePasseAsync(int id, string motDePasse)
+    {
+        auth.ExigerRole(Role.Administrateur);
+        VerifierLongueur(motDePasse);
+        return utilisateurs.ChangerMotDePasseAsync(id, hasher.Hacher(motDePasse));
+    }
+
+    private static void VerifierLongueur(string motDePasse)
+    {
+        if (motDePasse.Length < 8) throw new MetierException("Le mot de passe doit contenir au moins 8 caractères.");
     }
 }

@@ -8,6 +8,7 @@ public class MainViewModel : ViewModelBase
     private readonly IAuthService _auth;
     private readonly IReadOnlyList<PageMenu> _pages;
     private ViewModelBase _vueCourante;
+    private PageMenu? _pageCourante;
 
     public MainViewModel(IAuthService auth, IReadOnlyList<PageMenu> pages)
     {
@@ -21,6 +22,9 @@ public class MainViewModel : ViewModelBase
 
     /// <summary>Écran affiché ; Form1 associe chaque ViewModel à sa vue.</summary>
     public ViewModelBase VueCourante { get => _vueCourante; private set => Modifier(ref _vueCourante, value); }
+
+    /// <summary>Page ouverte, mise en évidence dans le menu.</summary>
+    public PageMenu? PageCourante { get => _pageCourante; private set => Modifier(ref _pageCourante, value); }
 
     public bool EstConnecte => _auth.UtilisateurConnecte is not null;
     public string NomUtilisateur => _auth.UtilisateurConnecte is { } u ? $"{u.Login} ({u.Role})" : "";
@@ -42,6 +46,7 @@ public class MainViewModel : ViewModelBase
 
     private Task NaviguerAsync(PageMenu page)
     {
+        PageCourante = page;
         VueCourante = page.Creer();
         return VueCourante.InitialiserAsync();
     }

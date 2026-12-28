@@ -30,20 +30,20 @@
             grilleClassesNom = new DataGridViewTextBoxColumn();
             grilleClassesNiveau = new DataGridViewTextBoxColumn();
             grilleClassesCapacite = new DataGridViewTextBoxColumn();
-            grilleClasses = new DataGridView();
+            grilleClasses = new Grille();
             sousTitreEnseignements = new Label();
             grilleEnseignementsMatiere = new DataGridViewTextBoxColumn();
             grilleEnseignementsEnseignant = new DataGridViewTextBoxColumn();
             grilleEnseignementsVolume = new DataGridViewTextBoxColumn();
-            grilleEnseignements = new DataGridView();
-            boutonRetirer = new Button();
+            grilleEnseignements = new Grille();
+            boutonRetirer = new BoutonArrondi();
             tableau = new TableLayoutPanel();
             etiquetteAnnee = new Label();
             choixAnnee = new ComboBox();
-            boutonActiver = new Button();
+            boutonActiver = new BoutonArrondi();
             champNouvelleAnnee = new TextBox();
-            boutonCreerAnnee = new Button();
-            panneauHaut = new Panel();
+            boutonCreerAnnee = new BoutonArrondi();
+            panneauHaut = new PanneauChamps();
             sousTitre17 = new Label();
             etiquetteChampNom = new Label();
             champNom = new TextBox();
@@ -51,9 +51,9 @@
             champNiveau = new TextBox();
             etiquetteChampCapacite = new Label();
             champCapacite = new TextBox();
-            boutonEnregistrer = new Button();
-            boutonNouveau = new Button();
-            boutonSupprimer = new Button();
+            boutonEnregistrer = new BoutonArrondi();
+            boutonNouveau = new BoutonArrondi();
+            boutonSupprimer = new BoutonArrondi();
             sousTitre27 = new Label();
             etiquetteChoixEnseignant = new Label();
             choixEnseignant = new ComboBox();
@@ -61,8 +61,9 @@
             choixMatiere = new ComboBox();
             etiquetteChampVolume = new Label();
             champVolume = new TextBox();
-            boutonAffecter = new Button();
-            panneauDroite = new Panel();
+            boutonAffecter = new BoutonArrondi();
+            panneauDroite = new Carte();
+            separateur = new Panel();
             titre = new Label();
             ((System.ComponentModel.ISupportInitialize)grilleClasses).BeginInit();
             ((System.ComponentModel.ISupportInitialize)grilleEnseignements).BeginInit();
@@ -99,31 +100,38 @@
             grilleClasses.AllowUserToResizeRows = false;
             grilleClasses.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grilleClasses.BackgroundColor = Color.White;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(232, 238, 246);
+            grilleClasses.BorderStyle = BorderStyle.None;
+            grilleClasses.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grilleClasses.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(226, 242, 239);
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(232, 238, 246);
+            dataGridViewCellStyle1.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(226, 242, 239);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(19, 78, 74);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(19, 78, 74);
             grilleClasses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            grilleClasses.ColumnHeadersHeight = 34;
+            grilleClasses.ColumnHeadersHeight = 38;
             grilleClasses.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             grilleClasses.Columns.AddRange(new DataGridViewColumn[] { grilleClassesNom, grilleClassesNiveau, grilleClassesCapacite });
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(207, 224, 245);
+            dataGridViewCellStyle2.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(204, 235, 229);
             dataGridViewCellStyle2.SelectionForeColor = Color.Black;
             grilleClasses.DefaultCellStyle = dataGridViewCellStyle2;
             grilleClasses.Dock = DockStyle.Fill;
             grilleClasses.EnableHeadersVisualStyles = false;
-            grilleClasses.GridColor = Color.FromArgb(229, 233, 240);
+            grilleClasses.GridColor = Color.FromArgb(226, 236, 234);
             grilleClasses.MultiSelect = false;
             grilleClasses.Name = "grilleClasses";
             grilleClasses.ReadOnly = true;
             grilleClasses.RowHeadersVisible = false;
-            grilleClasses.RowTemplate.Height = 30;
+            grilleClasses.RowTemplate.Height = 34;
             grilleClasses.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             // 
             // sousTitreEnseignements
             // 
             sousTitreEnseignements.AutoSize = true;
             sousTitreEnseignements.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            sousTitreEnseignements.ForeColor = Color.FromArgb(31, 58, 95);
+            sousTitreEnseignements.ForeColor = Color.FromArgb(19, 78, 74);
             sousTitreEnseignements.Location = new Point(0, 0);
             sousTitreEnseignements.Name = "sousTitreEnseignements";
             sousTitreEnseignements.Text = "Enseignements de la classe sélectionnée";
@@ -156,24 +164,31 @@
             grilleEnseignements.AllowUserToResizeRows = false;
             grilleEnseignements.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grilleEnseignements.BackgroundColor = Color.White;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(232, 238, 246);
+            grilleEnseignements.BorderStyle = BorderStyle.None;
+            grilleEnseignements.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grilleEnseignements.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(226, 242, 239);
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(232, 238, 246);
+            dataGridViewCellStyle3.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(226, 242, 239);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(19, 78, 74);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(19, 78, 74);
             grilleEnseignements.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            grilleEnseignements.ColumnHeadersHeight = 34;
+            grilleEnseignements.ColumnHeadersHeight = 38;
             grilleEnseignements.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             grilleEnseignements.Columns.AddRange(new DataGridViewColumn[] { grilleEnseignementsMatiere, grilleEnseignementsEnseignant, grilleEnseignementsVolume });
-            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(207, 224, 245);
+            dataGridViewCellStyle4.Padding = new Padding(8, 0, 0, 0);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(204, 235, 229);
             dataGridViewCellStyle4.SelectionForeColor = Color.Black;
             grilleEnseignements.DefaultCellStyle = dataGridViewCellStyle4;
             grilleEnseignements.Dock = DockStyle.Fill;
             grilleEnseignements.EnableHeadersVisualStyles = false;
-            grilleEnseignements.GridColor = Color.FromArgb(229, 233, 240);
+            grilleEnseignements.GridColor = Color.FromArgb(226, 236, 234);
             grilleEnseignements.MultiSelect = false;
             grilleEnseignements.Name = "grilleEnseignements";
             grilleEnseignements.ReadOnly = true;
             grilleEnseignements.RowHeadersVisible = false;
-            grilleEnseignements.RowTemplate.Height = 30;
+            grilleEnseignements.RowTemplate.Height = 34;
             grilleEnseignements.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             // 
             // boutonRetirer
@@ -184,7 +199,7 @@
             boutonRetirer.ForeColor = Color.White;
             boutonRetirer.Location = new Point(3, 3);
             boutonRetirer.Name = "boutonRetirer";
-            boutonRetirer.Size = new Size(150, 32);
+            boutonRetirer.Size = new Size(160, 36);
             boutonRetirer.Text = "Retirer l'affectation";
             boutonRetirer.UseVisualStyleBackColor = false;
             // 
@@ -207,45 +222,48 @@
             // etiquetteAnnee
             // 
             etiquetteAnnee.AutoSize = true;
-            etiquetteAnnee.Location = new Point(0, 8);
+            etiquetteAnnee.Location = new Point(0, 10);
             etiquetteAnnee.Name = "etiquetteAnnee";
             etiquetteAnnee.Text = "Année scolaire";
             // 
             // choixAnnee
             // 
             choixAnnee.DropDownStyle = ComboBoxStyle.DropDownList;
-            choixAnnee.Location = new Point(90, 4);
+            choixAnnee.Font = new Font("Segoe UI", 10.5F);
+            choixAnnee.Location = new Point(107, 5);
             choixAnnee.Name = "choixAnnee";
-            choixAnnee.Size = new Size(100, 25);
+            choixAnnee.Size = new Size(100, 26);
             // 
             // boutonActiver
             // 
-            boutonActiver.BackColor = Color.SteelBlue;
+            boutonActiver.BackColor = Color.FromArgb(15, 118, 110);
             boutonActiver.FlatAppearance.BorderSize = 0;
             boutonActiver.FlatStyle = FlatStyle.Flat;
             boutonActiver.ForeColor = Color.White;
-            boutonActiver.Location = new Point(198, 0);
+            boutonActiver.Location = new Point(218, 0);
             boutonActiver.Name = "boutonActiver";
-            boutonActiver.Size = new Size(70, 32);
+            boutonActiver.Size = new Size(62, 36);
             boutonActiver.Text = "Activer";
             boutonActiver.UseVisualStyleBackColor = false;
             // 
             // champNouvelleAnnee
             // 
-            champNouvelleAnnee.Location = new Point(300, 4);
+            champNouvelleAnnee.BorderStyle = BorderStyle.None;
+            champNouvelleAnnee.Font = new Font("Segoe UI", 9.5F);
+            champNouvelleAnnee.Location = new Point(303, 9);
             champNouvelleAnnee.Name = "champNouvelleAnnee";
-            champNouvelleAnnee.Size = new Size(90, 25);
+            champNouvelleAnnee.Size = new Size(74, 19);
             champNouvelleAnnee.PlaceholderText = "2027-2028";
             // 
             // boutonCreerAnnee
             // 
-            boutonCreerAnnee.BackColor = Color.SteelBlue;
+            boutonCreerAnnee.BackColor = Color.FromArgb(15, 118, 110);
             boutonCreerAnnee.FlatAppearance.BorderSize = 0;
             boutonCreerAnnee.FlatStyle = FlatStyle.Flat;
             boutonCreerAnnee.ForeColor = Color.White;
-            boutonCreerAnnee.Location = new Point(398, 0);
+            boutonCreerAnnee.Location = new Point(394, 0);
             boutonCreerAnnee.Name = "boutonCreerAnnee";
-            boutonCreerAnnee.Size = new Size(110, 32);
+            boutonCreerAnnee.Size = new Size(102, 36);
             boutonCreerAnnee.Text = "Créer l'année";
             boutonCreerAnnee.UseVisualStyleBackColor = false;
             // 
@@ -258,77 +276,83 @@
             panneauHaut.Controls.Add(boutonCreerAnnee);
             panneauHaut.Dock = DockStyle.Top;
             panneauHaut.Name = "panneauHaut";
-            panneauHaut.Size = new Size(570, 42);
+            panneauHaut.Size = new Size(570, 48);
             // 
             // sousTitre17
             // 
             sousTitre17.AutoSize = true;
             sousTitre17.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            sousTitre17.ForeColor = Color.FromArgb(31, 58, 95);
-            sousTitre17.Location = new Point(16, 12);
+            sousTitre17.ForeColor = Color.FromArgb(19, 78, 74);
+            sousTitre17.Location = new Point(17, 16);
             sousTitre17.Name = "sousTitre17";
             sousTitre17.Text = "Classe";
             // 
             // etiquetteChampNom
             // 
             etiquetteChampNom.AutoSize = true;
-            etiquetteChampNom.Location = new Point(16, 42);
+            etiquetteChampNom.Location = new Point(18, 44);
             etiquetteChampNom.Name = "etiquetteChampNom";
             etiquetteChampNom.Text = "Nom";
             // 
             // champNom
             // 
-            champNom.Location = new Point(16, 61);
+            champNom.BorderStyle = BorderStyle.None;
+            champNom.Font = new Font("Segoe UI", 10.5F);
+            champNom.Location = new Point(33, 69);
             champNom.Name = "champNom";
-            champNom.Size = new Size(280, 25);
+            champNom.Size = new Size(322, 19);
             // 
             // etiquetteChampNiveau
             // 
             etiquetteChampNiveau.AutoSize = true;
-            etiquetteChampNiveau.Location = new Point(16, 94);
+            etiquetteChampNiveau.Location = new Point(18, 100);
             etiquetteChampNiveau.Name = "etiquetteChampNiveau";
             etiquetteChampNiveau.Text = "Niveau";
             // 
             // champNiveau
             // 
-            champNiveau.Location = new Point(16, 113);
+            champNiveau.BorderStyle = BorderStyle.None;
+            champNiveau.Font = new Font("Segoe UI", 10.5F);
+            champNiveau.Location = new Point(33, 125);
             champNiveau.Name = "champNiveau";
-            champNiveau.Size = new Size(280, 25);
+            champNiveau.Size = new Size(322, 19);
             // 
             // etiquetteChampCapacite
             // 
             etiquetteChampCapacite.AutoSize = true;
-            etiquetteChampCapacite.Location = new Point(16, 146);
+            etiquetteChampCapacite.Location = new Point(18, 156);
             etiquetteChampCapacite.Name = "etiquetteChampCapacite";
             etiquetteChampCapacite.Text = "Capacité";
             // 
             // champCapacite
             // 
-            champCapacite.Location = new Point(16, 165);
+            champCapacite.BorderStyle = BorderStyle.None;
+            champCapacite.Font = new Font("Segoe UI", 10.5F);
+            champCapacite.Location = new Point(33, 181);
             champCapacite.Name = "champCapacite";
-            champCapacite.Size = new Size(280, 25);
+            champCapacite.Size = new Size(322, 19);
             // 
             // boutonEnregistrer
             // 
-            boutonEnregistrer.BackColor = Color.SteelBlue;
+            boutonEnregistrer.BackColor = Color.FromArgb(15, 118, 110);
             boutonEnregistrer.FlatAppearance.BorderSize = 0;
             boutonEnregistrer.FlatStyle = FlatStyle.Flat;
             boutonEnregistrer.ForeColor = Color.White;
-            boutonEnregistrer.Location = new Point(16, 204);
+            boutonEnregistrer.Location = new Point(20, 218);
             boutonEnregistrer.Name = "boutonEnregistrer";
-            boutonEnregistrer.Size = new Size(100, 32);
+            boutonEnregistrer.Size = new Size(123, 36);
             boutonEnregistrer.Text = "Enregistrer";
             boutonEnregistrer.UseVisualStyleBackColor = false;
             // 
             // boutonNouveau
             // 
-            boutonNouveau.BackColor = Color.SteelBlue;
+            boutonNouveau.BackColor = Color.FromArgb(226, 242, 239);
             boutonNouveau.FlatAppearance.BorderSize = 0;
             boutonNouveau.FlatStyle = FlatStyle.Flat;
-            boutonNouveau.ForeColor = Color.White;
-            boutonNouveau.Location = new Point(124, 204);
+            boutonNouveau.ForeColor = Color.FromArgb(15, 118, 110);
+            boutonNouveau.Location = new Point(153, 218);
             boutonNouveau.Name = "boutonNouveau";
-            boutonNouveau.Size = new Size(80, 32);
+            boutonNouveau.Size = new Size(98, 36);
             boutonNouveau.Text = "Nouveau";
             boutonNouveau.UseVisualStyleBackColor = false;
             // 
@@ -338,9 +362,9 @@
             boutonSupprimer.FlatAppearance.BorderSize = 0;
             boutonSupprimer.FlatStyle = FlatStyle.Flat;
             boutonSupprimer.ForeColor = Color.White;
-            boutonSupprimer.Location = new Point(212, 204);
+            boutonSupprimer.Location = new Point(261, 218);
             boutonSupprimer.Name = "boutonSupprimer";
-            boutonSupprimer.Size = new Size(84, 32);
+            boutonSupprimer.Size = new Size(103, 36);
             boutonSupprimer.Text = "Supprimer";
             boutonSupprimer.UseVisualStyleBackColor = false;
             // 
@@ -348,67 +372,72 @@
             // 
             sousTitre27.AutoSize = true;
             sousTitre27.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            sousTitre27.ForeColor = Color.FromArgb(31, 58, 95);
-            sousTitre27.Location = new Point(16, 248);
+            sousTitre27.ForeColor = Color.FromArgb(19, 78, 74);
+            sousTitre27.Location = new Point(17, 266);
             sousTitre27.Name = "sousTitre27";
             sousTitre27.Text = "Affecter un enseignant";
             // 
             // etiquetteChoixEnseignant
             // 
             etiquetteChoixEnseignant.AutoSize = true;
-            etiquetteChoixEnseignant.Location = new Point(16, 278);
+            etiquetteChoixEnseignant.Location = new Point(18, 294);
             etiquetteChoixEnseignant.Name = "etiquetteChoixEnseignant";
             etiquetteChoixEnseignant.Text = "Enseignant";
             // 
             // choixEnseignant
             // 
             choixEnseignant.DropDownStyle = ComboBoxStyle.DropDownList;
-            choixEnseignant.Location = new Point(16, 297);
+            choixEnseignant.Font = new Font("Segoe UI", 10.5F);
+            choixEnseignant.Location = new Point(29, 315);
             choixEnseignant.Name = "choixEnseignant";
-            choixEnseignant.Size = new Size(280, 25);
+            choixEnseignant.Size = new Size(332, 26);
             // 
             // etiquetteChoixMatiere
             // 
             etiquetteChoixMatiere.AutoSize = true;
-            etiquetteChoixMatiere.Location = new Point(16, 330);
+            etiquetteChoixMatiere.Location = new Point(18, 350);
             etiquetteChoixMatiere.Name = "etiquetteChoixMatiere";
             etiquetteChoixMatiere.Text = "Matière";
             // 
             // choixMatiere
             // 
             choixMatiere.DropDownStyle = ComboBoxStyle.DropDownList;
-            choixMatiere.Location = new Point(16, 349);
+            choixMatiere.Font = new Font("Segoe UI", 10.5F);
+            choixMatiere.Location = new Point(29, 371);
             choixMatiere.Name = "choixMatiere";
-            choixMatiere.Size = new Size(280, 25);
+            choixMatiere.Size = new Size(332, 26);
             // 
             // etiquetteChampVolume
             // 
             etiquetteChampVolume.AutoSize = true;
-            etiquetteChampVolume.Location = new Point(16, 382);
+            etiquetteChampVolume.Location = new Point(18, 406);
             etiquetteChampVolume.Name = "etiquetteChampVolume";
             etiquetteChampVolume.Text = "Volume horaire (heures)";
             // 
             // champVolume
             // 
-            champVolume.Location = new Point(16, 401);
+            champVolume.BorderStyle = BorderStyle.None;
+            champVolume.Font = new Font("Segoe UI", 10.5F);
+            champVolume.Location = new Point(33, 431);
             champVolume.Name = "champVolume";
-            champVolume.Size = new Size(280, 25);
+            champVolume.Size = new Size(322, 19);
             // 
             // boutonAffecter
             // 
-            boutonAffecter.BackColor = Color.SteelBlue;
+            boutonAffecter.BackColor = Color.FromArgb(15, 118, 110);
             boutonAffecter.FlatAppearance.BorderSize = 0;
             boutonAffecter.FlatStyle = FlatStyle.Flat;
             boutonAffecter.ForeColor = Color.White;
-            boutonAffecter.Location = new Point(16, 440);
+            boutonAffecter.Location = new Point(20, 468);
             boutonAffecter.Name = "boutonAffecter";
-            boutonAffecter.Size = new Size(140, 32);
+            boutonAffecter.Size = new Size(172, 36);
             boutonAffecter.Text = "Affecter à la classe";
             boutonAffecter.UseVisualStyleBackColor = false;
             // 
             // panneauDroite
             // 
             panneauDroite.AutoScroll = true;
+            panneauDroite.AutoScrollMargin = new Size(0, 10);
             panneauDroite.BackColor = Color.White;
             panneauDroite.Controls.Add(sousTitre17);
             panneauDroite.Controls.Add(etiquetteChampNom);
@@ -430,13 +459,19 @@
             panneauDroite.Controls.Add(boutonAffecter);
             panneauDroite.Dock = DockStyle.Right;
             panneauDroite.Name = "panneauDroite";
-            panneauDroite.Size = new Size(330, 560);
+            panneauDroite.Size = new Size(398, 560);
+            // 
+            // separateur
+            // 
+            separateur.Dock = DockStyle.Right;
+            separateur.Name = "separateur";
+            separateur.Size = new Size(16, 560);
             // 
             // titre
             // 
             titre.Size = new Size(900, 44);
             titre.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            titre.ForeColor = Color.FromArgb(31, 58, 95);
+            titre.ForeColor = Color.FromArgb(19, 78, 74);
             titre.Dock = DockStyle.Top;
             titre.Name = "titre";
             titre.Text = "Classes, années et affectations";
@@ -447,6 +482,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(tableau);
             Controls.Add(panneauHaut);
+            Controls.Add(separateur);
             Controls.Add(panneauDroite);
             Controls.Add(titre);
             Name = "ClasseView";
@@ -480,7 +516,7 @@
         private Button boutonActiver;
         private TextBox champNouvelleAnnee;
         private Button boutonCreerAnnee;
-        private Panel panneauHaut;
+        private PanneauChamps panneauHaut;
         private Label sousTitre17;
         private Label etiquetteChampNom;
         private TextBox champNom;
@@ -499,7 +535,8 @@
         private Label etiquetteChampVolume;
         private TextBox champVolume;
         private Button boutonAffecter;
-        private Panel panneauDroite;
+        private Carte panneauDroite;
+        private Panel separateur;
         private Label titre;
     }
 }
